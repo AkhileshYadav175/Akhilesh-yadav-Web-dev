@@ -73,13 +73,22 @@ export default function Contact() {
         </a>
 
         <div className={`socials ${styles.socials}`}>
-          {contact.socials.map((social, i) => (
-            <Magnetic key={i}>
-              <a href={social.href} className="pill pill-ghost">
-                <RollText text={social.label} />
-              </a>
-            </Magnetic>
-          ))}
+          {contact.socials.map((social, i) => {
+            const isExternal =
+              social.href.startsWith("http") || social.href.endsWith(".pdf");
+            return (
+              <Magnetic key={i}>
+                <a
+                  href={social.href}
+                  className="pill pill-ghost"
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                >
+                  <RollText text={social.label} />
+                </a>
+              </Magnetic>
+            );
+          })}
         </div>
       </div>
     </section>

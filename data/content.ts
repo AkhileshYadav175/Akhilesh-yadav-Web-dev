@@ -21,10 +21,13 @@ export interface ProjectItem {
 
 export interface ProcessStep {
   filename: string;
+  phase: string;
   num: string;
+  metric: string;
+  metricLabel: string;
   title: string;
   description: string;
-  codeHtml: string;
+  visualType: "curve" | "orbit" | "nodes" | "launch";
 }
 
 export interface SkillCategory {
@@ -50,7 +53,7 @@ export const siteContent = {
   meta: {
     title: "Akhilesh Yadav — Full Stack Developer",
     description:
-      "Akhilesh Yadav — Full Stack & Frontend Developer. React, Next.js, Node.js and cloud media systems.",
+      "Akhilesh Yadav — Full Stack & Frontend Developer. React.js, Next.js, Node.js, Express, MongoDB, and Cloudflare R2 + HLS cloud media systems.",
   },
   nav: {
     brand: "Akhilesh Yadav",
@@ -77,11 +80,15 @@ export const siteContent = {
     lead: {
       greeting: "Hi, I'm",
       highlightName: "Akhilesh",
-      rest: ". For 8+ months I've been shipping LMS and ERP portals to live production — with cloud video on Cloudflare R2 & HLS.",
+      rest: ". For 8+ months I've been shipping production web apps, Student LMS & ERP portals at Jains Computer — with cloud video on Cloudflare R2 & HLS.",
     },
     ctas: {
       primary: { label: "Get in touch", href: "#contact" },
-      secondary: { label: "Download CV", href: "#", download: true },
+      secondary: {
+        label: "Download CV",
+        href: "/Akhilesh_Yadav_CV.pdf",
+        download: "Akhilesh_Yadav_CV.pdf",
+      },
     },
     badge: {
       lanyardText: "AKHILESH · DEV · AKHILESH · DEV · AKHILESH",
@@ -100,9 +107,9 @@ export const siteContent = {
         kv: [
           { key: "Frontend", value: "React · Next.js" },
           { key: "Backend", value: "Node · Express" },
-          { key: "Media", value: "R2 · HLS" },
+          { key: "Database", value: "MongoDB · MySQL" },
+          { key: "Media", value: "R2 · HLS · FFmpeg" },
           { key: "Live prod.", value: "8+ months" },
-          { key: "Status", value: "Open to work" },
         ],
         location: "Rajasthan,\nIndia",
       },
@@ -110,7 +117,7 @@ export const siteContent = {
     },
     bottomMeta: [
       "8+ mo live production",
-      "LMS + ERP portals",
+      "LMS + ERP + Web",
       "MERN + Next.js",
     ],
     scrollPrompt: "Scroll to explore ↓",
@@ -121,23 +128,24 @@ export const siteContent = {
       line1: "Selected work,",
       line2: "built for production.",
     },
-    sideNote: "Hover a card to flip it and see the stack, my role and the links.",
+    sideNote:
+      "Hover a card to flip it and see the stack, my role and the live links.",
     projects: [
       {
-        id: "lms-portal",
+        id: "student-lms-portal",
         num: "01",
         status: "Live",
         isLive: true,
         thumbType: "t1",
-        title: "LMS Portal",
-        subtitle: "Learning platform · EdTech",
+        title: "Student Portal & LMS",
+        subtitle: "Learning platform · R2 + HLS",
         backTag: "01 · In production",
-        backTitle: "LMS Portal",
-        backDesc: "[One line: courses, students, video lessons — what it does and for whom.]",
-        chips: ["Next.js", "Node.js", "HLS", "R2"],
+        backTitle: "Student Portal & LMS",
+        backDesc:
+          "Full-stack LMS & student portal with course access control, progress tracking, and adaptive HLS video playback via Cloudflare R2 & FFmpeg.",
+        chips: ["Next.js", "Node.js", "HLS", "Cloudflare R2"],
         links: [
-          { label: "Live ↗", href: "#" },
-          { label: "Code ↗", href: "#" },
+          { label: "Live ↗", href: "https://student.jainscomputer.com" },
         ],
         stringLen: 70,
       },
@@ -151,28 +159,29 @@ export const siteContent = {
         subtitle: "Operations dashboard · Business",
         backTag: "02 · In production",
         backTitle: "ERP Portal",
-        backDesc: "[One line: modules — attendance, fees, reports, user roles.]",
-        chips: ["React", "Express", "MongoDB"],
+        backDesc:
+          "Multi-module institute ERP with Attendance Management, Lead Management, Fees Tracking, Certificate Verification, and role-based admin workflows.",
+        chips: ["React", "Express", "MongoDB", "Node.js"],
         links: [
-          { label: "Live ↗", href: "#" },
-          { label: "Code ↗", href: "#" },
+          { label: "Live ↗", href: "https://erp.jainscomputer.com" },
         ],
         stringLen: 120,
       },
       {
-        id: "video-streaming",
+        id: "jains-computer-web",
         num: "03",
-        status: "Cloud",
-        isLive: false,
+        status: "Live",
+        isLive: true,
         thumbType: "t3",
-        title: "Video Streaming",
-        subtitle: "Cloudflare R2 + HLS pipeline",
-        backTag: "03 · Media system",
-        backTitle: "Video Streaming Pipeline",
-        backDesc: "[One line: upload → transcode → adaptive HLS delivery from R2.]",
-        chips: ["Cloudflare R2", "HLS", "Node.js"],
+        title: "Jains Computer",
+        subtitle: "Main web platform · Next.js & SEO",
+        backTag: "03 · Production web",
+        backTitle: "Jains Computer Web",
+        backDesc:
+          "Production website with course listings, consultation booking, technical SEO (canonical tags, sitemap, metadata), and Cloudflare DNS.",
+        chips: ["Next.js", "React", "Technical SEO", "Hostinger"],
         links: [
-          { label: "Case study ↗", href: "#" },
+          { label: "Live ↗", href: "https://jainscomputer.com" },
         ],
         stringLen: 85,
       },
@@ -186,10 +195,14 @@ export const siteContent = {
         subtitle: "Interactive site · 2026",
         backTag: "04 · Designed & built by me",
         backTitle: "Portfolio 2026",
-        backDesc: "Hand-built with GSAP ScrollTrigger, Lenis smooth scroll and CSS 3D transforms — no templates.",
-        chips: ["GSAP", "Lenis", "CSS 3D"],
+        backDesc:
+          "Hand-built with Next.js, GSAP ScrollTrigger, Lenis smooth scroll and CSS 3D transforms — no templates.",
+        chips: ["Next.js", "GSAP", "Lenis", "CSS 3D"],
         links: [
-          { label: "Code ↗", href: "#" },
+          {
+            label: "Code ↗",
+            href: "https://github.com/AkhileshYadav175/Akhilesh-yadav-Web-dev",
+          },
         ],
         stringLen: 105,
       },
@@ -204,31 +217,47 @@ export const siteContent = {
     steps: [
       {
         filename: "discover.md",
-        num: "1",
+        phase: "Phase 01",
+        num: "01",
+        metric: "100%",
+        metricLabel: "Clarity before code",
         title: "Discover",
-        description: "Understand the users, the goal and the constraints before writing a single line of code.",
-        codeHtml: `<div class="fn"><span>discover.md</span><span>01</span></div><br><span class="c1"># goal</span><br>- who uses it?<br>- what must it do?<br><span class="c2">- constraints &amp; deadline</span>`,
+        description:
+          "Understand the users, workflows and constraints before writing a single line of code.",
+        visualType: "curve",
       },
       {
         filename: "schema.ts",
-        num: "2",
+        phase: "Phase 02",
+        num: "02",
+        metric: "API",
+        metricLabel: "Models & contracts",
         title: "Design the system",
-        description: "Plan the data model, API contracts and UI flows so the build stays simple.",
-        codeHtml: `<div class="fn"><span>schema.ts</span><span>02</span></div><br><span class="c1">type</span> Course = {<br>&nbsp;&nbsp;id: <span class="c2">string</span><br>&nbsp;&nbsp;lessons: <span class="c3">Lesson[]</span><br>}`,
+        description:
+          "Plan MongoDB/MySQL schemas, REST contracts and UI flows so the build stays clean.",
+        visualType: "orbit",
       },
       {
         filename: "page.tsx",
-        num: "3",
+        phase: "Phase 03",
+        num: "03",
+        metric: "60fps",
+        metricLabel: "Optimized UI & APIs",
         title: "Build in small pieces",
-        description: "Ship reviewed, tested increments with React, Next.js and Node.js.",
-        codeHtml: `<div class="fn"><span>page.tsx</span><span>03</span></div><br><span class="c1">export default</span> <span class="c2">fn</span>() {<br>&nbsp;&nbsp;<span class="c3">return</span> &lt;Dashboard /&gt;<br>}<br>✓ reviewed · ✓ tested`,
+        description:
+          "Ship lazy-loaded, tested increments with React, Next.js, Redux Toolkit and Node.js.",
+        visualType: "nodes",
       },
       {
         filename: "deploy.yml",
-        num: "4",
+        phase: "Phase 04",
+        num: "04",
+        metric: "Live",
+        metricLabel: "Hostinger · Railway · R2",
         title: "Launch & iterate",
-        description: "Deploy, watch real usage and keep improving speed and UX.",
-        codeHtml: `<div class="fn"><span>deploy.yml</span><span>04</span></div><br><span class="c1">on:</span> push<br><span class="c2">build</span> → <span class="c2">test</span> → <span class="c3">deploy</span><br>status: <span class="c2">● live</span>`,
+        description:
+          "Deploy with Cloudflare DNS, monitor real usage, and refine speed & technical SEO.",
+        visualType: "launch",
       },
     ] as ProcessStep[],
   },
@@ -242,17 +271,37 @@ export const siteContent = {
       {
         num: "01",
         title: "Frontend",
-        tools: ["React", "Next.js", "JavaScript", "HTML & CSS", "Responsive UI"],
+        tools: [
+          "React.js",
+          "Next.js",
+          "JavaScript (ES6+)",
+          "Redux Toolkit",
+          "HTML5 & CSS3",
+          "Responsive Design",
+        ],
       },
       {
         num: "02",
-        title: "Backend",
-        tools: ["Node.js", "Express", "MongoDB", "REST APIs", "Auth"],
+        title: "Backend & DB",
+        tools: [
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "MySQL",
+          "RESTful APIs",
+        ],
       },
       {
         num: "03",
-        title: "Cloud & Media",
-        tools: ["Cloudflare R2", "HLS Streaming", "Deployment", "Git"],
+        title: "Cloud, Media & SEO",
+        tools: [
+          "Cloudflare R2",
+          "HLS & Video.js",
+          "FFmpeg",
+          "Hostinger & Railway",
+          "Cloudflare DNS",
+          "Technical SEO",
+        ],
       },
     ] as SkillCategory[],
   },
@@ -264,25 +313,25 @@ export const siteContent = {
     },
     items: [
       {
-        period: "[START] — Present",
+        period: "Mar 2026 — Present",
         isCurrent: true,
         role: "Full Stack Developer",
-        company: "[COMPANY NAME]",
-        desc: "Building and maintaining LMS and ERP portals in live production on MERN + Next.js, with video delivery on Cloudflare R2 and HLS.",
+        company: "Jains Computer, Jhotwara, Jaipur",
+        desc: "Built & deployed jainscomputer.com, Student Portal & LMS (student.jainscomputer.com), and ERP Portal (erp.jainscomputer.com) — covering Next.js, Node.js/Express, MongoDB, Cloudflare R2 + HLS/FFmpeg video, Hostinger/Railway deployment, and Technical SEO.",
       },
       {
-        period: "[START] — [END]",
+        period: "Certification",
         isCurrent: false,
-        role: "[PREVIOUS ROLE]",
-        company: "[COMPANY / INTERNSHIP]",
-        desc: "[What you built and learned there.]",
+        role: "Full Stack Development in MERN",
+        company: "Multitech Bulls Software Technologies Pvt. Ltd., Sri Ganganagar",
+        desc: "Hands-on full-stack training in MongoDB, Express.js, React.js, Node.js, RESTful APIs, and responsive web architecture.",
       },
       {
-        period: "[YEAR]",
+        period: "Education",
         isCurrent: false,
-        role: "[DEGREE / COURSE]",
-        company: "[INSTITUTE]",
-        desc: "",
+        role: "Bachelor of Science (B.Sc.) — Maths",
+        company: "Swami Keshvanand College, New Mandi Gharsana (MGSU)",
+        desc: "Completed undergraduate degree in Mathematics, building strong analytical and problem-solving foundations.",
       },
     ] as ExperienceItem[],
   },
@@ -295,9 +344,9 @@ export const siteContent = {
     email: "yadavakhil415@gmail.com",
     emailDisplay: "yadavakhil415@gmail.com",
     socials: [
-      { label: "GitHub", href: "#" },
-      { label: "LinkedIn", href: "#" },
-      { label: "Resume", href: "#" },
+      { label: "GitHub", href: "https://github.com/AkhileshYadav175" },
+      { label: "Call · 9069061062", href: "tel:+919069061062" },
+      { label: "Resume", href: "/Akhilesh_Yadav_CV.pdf" },
     ] as SocialLink[],
   },
   footer: {
@@ -306,4 +355,3 @@ export const siteContent = {
     backToTop: "Back to top ↑",
   },
 };
-

@@ -201,11 +201,19 @@ const HangingCard = forwardRef<HTMLDivElement, HangingCardProps>(
         </div>
         <div className={styles.backFoot}>
           <div className={styles.backLinks}>
-            {project.links.map((link, idx) => (
-              <a key={idx} href={link.href}>
-                {link.label}
-              </a>
-            ))}
+            {project.links.map((link, idx) => {
+              const isExternal = link.href.startsWith("http");
+              return (
+                <a
+                  key={idx}
+                  href={link.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
           <QrPattern seed={200 + index * 37} />
         </div>
