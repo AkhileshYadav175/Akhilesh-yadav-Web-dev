@@ -20,14 +20,13 @@ export interface ProjectItem {
 }
 
 export interface ProcessStep {
-  filename: string;
   phase: string;
   num: string;
   metric: string;
   metricLabel: string;
   title: string;
   description: string;
-  visualType: "curve" | "orbit" | "nodes" | "launch";
+  visualType: "curve" | "orbit" | "bars" | "launch";
 }
 
 export interface SkillCategory {
@@ -80,7 +79,7 @@ export const siteContent = {
     lead: {
       greeting: "Hi, I'm",
       highlightName: "Akhilesh",
-      rest: ". For 8+ months I've been shipping production web apps, Student LMS & ERP portals at Jains Computer — with cloud video on Cloudflare R2 & HLS.",
+      rest: ". Since March 2026 I've been building and shipping live web apps at Jains Computer — the company website, a Student Portal with a built-in LMS, and an ERP — with cloud video on Cloudflare R2 & HLS.",
     },
     ctas: {
       primary: { label: "Get in touch", href: "#contact" },
@@ -96,7 +95,6 @@ export const siteContent = {
         category: "Developer ID",
         serial: "№ 0001",
         initials: "AY",
-        avatarNote: "[ add your 3D avatar here ]",
         name: "Akhilesh Yadav",
         role: "Full Stack Developer",
         countryCode: "RJ · IN",
@@ -109,27 +107,27 @@ export const siteContent = {
           { key: "Backend", value: "Node · Express" },
           { key: "Database", value: "MongoDB · MySQL" },
           { key: "Media", value: "R2 · HLS · FFmpeg" },
-          { key: "Live prod.", value: "8+ months" },
+          { key: "Since", value: "Mar 2026" },
         ],
         location: "Rajasthan,\nIndia",
       },
-      flipHint: "Hover the card to flip ↺",
+      flipHint: "Hover or tap the card to flip ↺",
     },
     bottomMeta: [
-      "8+ mo live production",
-      "LMS + ERP + Web",
+      "Live in production · 2026",
+      "Web · Student Portal · ERP",
       "MERN + Next.js",
     ],
     scrollPrompt: "Scroll to explore ↓",
   },
   work: {
-    tag: "Work — 01",
+    tag: "Work",
     heading: {
       line1: "Selected work,",
       line2: "built for production.",
     },
     sideNote:
-      "Hover a card to flip it and see the stack, my role and the live links.",
+      "Hover or tap a card to flip it and see the stack, my role and the live links.",
     projects: [
       {
         id: "student-lms-portal",
@@ -138,12 +136,12 @@ export const siteContent = {
         isLive: true,
         thumbType: "t1",
         title: "Student Portal & LMS",
-        subtitle: "Learning platform · R2 + HLS",
+        subtitle: "Attendance · Fees · LMS",
         backTag: "01 · In production",
         backTitle: "Student Portal & LMS",
         backDesc:
-          "Full-stack LMS & student portal with course access control, progress tracking, and adaptive HLS video playback via Cloudflare R2 & FFmpeg.",
-        chips: ["Next.js", "Node.js", "HLS", "Cloudflare R2"],
+          "Attendance, Fees Management and automated due-installment notifications, plus an integrated LMS — admin video uploads and student HLS streaming (FFmpeg + Cloudflare R2 + Video.js).",
+        chips: ["React", "Node.js", "HLS · FFmpeg", "Cloudflare R2"],
         links: [
           { label: "Live ↗", href: "https://student.jainscomputer.com" },
         ],
@@ -160,7 +158,7 @@ export const siteContent = {
         backTag: "02 · In production",
         backTitle: "ERP Portal",
         backDesc:
-          "Multi-module institute ERP with Attendance Management, Lead Management, Fees Tracking, Certificate Verification, and role-based admin workflows.",
+          "Multi-module institute ERP — Attendance, Lead and Fees Management plus Certificate Verification, with admin controls and a responsive UI.",
         chips: ["React", "Express", "MongoDB", "Node.js"],
         links: [
           { label: "Live ↗", href: "https://erp.jainscomputer.com" },
@@ -178,7 +176,7 @@ export const siteContent = {
         backTag: "03 · Production web",
         backTitle: "Jains Computer Web",
         backDesc:
-          "Production website with course listings, consultation booking, technical SEO (canonical tags, sitemap, metadata), and Cloudflare DNS.",
+          "Company website with course listings, consultation booking, technical SEO (canonical tags, metadata, sitemap, robots.txt) and Cloudflare DNS.",
         chips: ["Next.js", "React", "Technical SEO", "Hostinger"],
         links: [
           { label: "Live ↗", href: "https://jainscomputer.com" },
@@ -209,60 +207,56 @@ export const siteContent = {
     ] as ProjectItem[],
   },
   process: {
-    tag: "Process — 02",
+    tag: "Process",
     heading: {
       line1: "How I work —",
       line2: "four rules I build by.",
     },
     steps: [
       {
-        filename: "discover.md",
         phase: "Phase 01",
         num: "01",
-        metric: "100%",
-        metricLabel: "Clarity before code",
+        metric: "Why?",
+        metricLabel: "Users · workflow · deadline",
         title: "Discover",
         description:
-          "Understand the users, workflows and constraints before writing a single line of code.",
+          "Understand the users, the workflow and the constraints before writing a single line of code.",
         visualType: "curve",
       },
       {
-        filename: "schema.ts",
         phase: "Phase 02",
         num: "02",
         metric: "API",
-        metricLabel: "Models & contracts",
+        metricLabel: "Schemas · REST · UI flows",
         title: "Design the system",
         description:
-          "Plan MongoDB/MySQL schemas, REST contracts and UI flows so the build stays clean.",
+          "Plan MongoDB / MySQL schemas, REST contracts and UI flows so the build stays simple.",
         visualType: "orbit",
       },
       {
-        filename: "page.tsx",
         phase: "Phase 03",
         num: "03",
-        metric: "60fps",
-        metricLabel: "Optimized UI & APIs",
+        metric: "3",
+        metricLabel: "Live apps in production",
         title: "Build in small pieces",
         description:
-          "Ship lazy-loaded, tested increments with React, Next.js, Redux Toolkit and Node.js.",
-        visualType: "nodes",
+          "Ship tested, lazy-loaded increments with React, Next.js, Redux Toolkit and Node.js.",
+        visualType: "bars",
       },
       {
-        filename: "deploy.yml",
         phase: "Phase 04",
         num: "04",
         metric: "Live",
         metricLabel: "Hostinger · Railway · R2",
         title: "Launch & iterate",
         description:
-          "Deploy with Cloudflare DNS, monitor real usage, and refine speed & technical SEO.",
+          "Deploy, wire up Cloudflare DNS, watch real usage and keep improving speed & technical SEO.",
         visualType: "launch",
       },
     ] as ProcessStep[],
   },
   skills: {
-    tag: "Skills — 03",
+    tag: "Skills",
     heading: {
       line1: "The stack",
       line2: "I ship with.",
@@ -303,10 +297,22 @@ export const siteContent = {
           "Technical SEO",
         ],
       },
+      {
+        num: "04",
+        title: "Tools, Testing & Perf",
+        tools: [
+          "Git & GitHub",
+          "NPM & Vite",
+          "VS Code & Postman",
+          "React Testing Library",
+          "Lazy Loading & Code Splitting",
+          "React.memo · useMemo · useCallback",
+        ],
+      },
     ] as SkillCategory[],
   },
   experience: {
-    tag: "Experience — 04",
+    tag: "Experience",
     heading: {
       line1: "Where I've",
       line2: "shipped code.",
@@ -317,7 +323,7 @@ export const siteContent = {
         isCurrent: true,
         role: "Full Stack Developer",
         company: "Jains Computer, Jhotwara, Jaipur",
-        desc: "Built & deployed jainscomputer.com, Student Portal & LMS (student.jainscomputer.com), and ERP Portal (erp.jainscomputer.com) — covering Next.js, Node.js/Express, MongoDB, Cloudflare R2 + HLS/FFmpeg video, Hostinger/Railway deployment, and Technical SEO.",
+        desc: "Frontend, backend, database integration, deployment and production maintenance for live web apps — jainscomputer.com (Next.js, course listings, booking, technical SEO), Student Portal with attendance, fees, due-installment notifications and an integrated LMS (student.jainscomputer.com), and a multi-module ERP (erp.jainscomputer.com). Video on Cloudflare R2 + HLS/FFmpeg, frontends on Hostinger, APIs on Railway, DNS on Cloudflare.",
       },
       {
         period: "Certification",
@@ -336,7 +342,7 @@ export const siteContent = {
     ] as ExperienceItem[],
   },
   contact: {
-    tag: "Contact — 05",
+    tag: "Contact",
     heading: {
       line1: "Have an idea?",
       line2: "Let's build it.",

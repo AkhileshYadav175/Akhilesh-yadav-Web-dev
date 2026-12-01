@@ -78,6 +78,16 @@
 }
 
 @media (max-width: 600px) {
+  .cards {
+    margin: 0 -20px;
+    padding: 0 20px 30px;
+    scroll-padding-inline: 20px;
+    gap: 18px;
+  }
+  .wire {
+    left: -20px;
+    width: calc(100% + 40px);
+  }
   .secHead .side {
     align-items: flex-start;
     text-align: left;

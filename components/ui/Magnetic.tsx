@@ -39,15 +39,7 @@ export default function Magnetic({
   };
 
   return React.cloneElement(children, {
-    ref: (node: HTMLElement | null) => {
-      ref.current = node;
-      const childRef = (children as unknown as { ref?: React.Ref<HTMLElement> }).ref;
-      if (typeof childRef === "function") {
-        childRef(node);
-      } else if (childRef && typeof childRef === "object" && "current" in childRef) {
-        (childRef as React.MutableRefObject<HTMLElement | null>).current = node;
-      }
-    },
+    ref,
     onMouseMove: (e: React.MouseEvent<HTMLElement>) => {
       children.props.onMouseMove?.(e);
       handleMouseMove(e);

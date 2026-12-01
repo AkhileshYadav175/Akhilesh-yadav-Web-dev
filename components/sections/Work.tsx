@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { siteContent } from "@/data/content";
 import SplitWords from "@/components/ui/SplitWords";
 import HangingCard from "./HangingCard";

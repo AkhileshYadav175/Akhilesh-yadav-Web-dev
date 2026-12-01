@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { siteContent } from "@/data/content";
 import RollText from "@/components/ui/RollText";
 import Magnetic from "@/components/ui/Magnetic";
@@ -29,7 +29,7 @@ export default function Hero({ avatarSrc }: HeroProps) {
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
       // 1. Nav children (queried globally)
-      tl.from(".nav .wrap > *", {
+      tl.from(document.querySelectorAll(".nav .wrap > *"), {
         y: -30,
         opacity: 0,
         duration: 1,
@@ -123,15 +123,19 @@ export default function Hero({ avatarSrc }: HeroProps) {
         },
       });
 
-      gsap.to("#badgeStage", {
-        yPercent: 14,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroEl,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
+      // Badge parallax only on desktop — on phones the badge sits above the
+      // title, so pushing it down would overlap the heading.
+      gsap.matchMedia().add("(min-width: 1021px)", () => {
+        gsap.to("#badgeStage", {
+          yPercent: 14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroEl,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
       });
 
       return () => {

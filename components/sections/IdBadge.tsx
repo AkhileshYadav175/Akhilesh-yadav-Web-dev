@@ -41,10 +41,7 @@ const IdBadge = forwardRef<HTMLDivElement, IdBadgeProps>(function IdBadge(
             style={{ objectFit: "cover" }}
           />
         ) : (
-          <>
-            <b>{badge.front.initials}</b>
-            <small>{badge.front.avatarNote}</small>
-          </>
+          <b>{badge.front.initials}</b>
         )}
       </div>
 

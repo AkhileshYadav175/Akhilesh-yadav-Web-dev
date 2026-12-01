@@ -1,16 +1,33 @@
+/* ================================================================
+   PROCESS — soft gradient cards on a curved, scrolling screen
+   ================================================================ */
 .process {
   position: relative;
-  padding-top: 160px;
-  overflow: hidden;
+  margin-top: 120px;
 }
 
-.pStage {
+.stage {
+  --cw: clamp(280px, 25vw, 360px);
+  --ch: clamp(380px, 58vh, 520px);
   position: relative;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 90px 0 60px;
+  padding: 110px 0 40px;
+  background: linear-gradient(180deg, var(--bg) 0%, #EEEFF3 30%, #EEEFF3 70%, var(--bg) 100%);
+  overflow: hidden;
+}
+
+.isPinned {
+  height: 100vh;
+  padding-top: 96px;
+}
+
+/* ---------- head ---------- */
+.headWrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
 }
 
 .pHead {
@@ -26,284 +43,414 @@
   margin: 0;
 }
 
-.pTrack {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 52px;
-  perspective: 1400px;
-  transform-style: preserve-3d;
-  align-items: stretch;
+/* ---------- cards ----------
+   Default (mobile, tablet, reduced motion): a simple vertical stack.
+   Desktop (.isPinned, set from JS): one horizontal row on a curved screen. */
+.viewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 40px;
 }
 
-.card {
-  position: relative;
-  border-radius: 26px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(17, 17, 19, 0.07);
-  box-shadow:
-    0 30px 70px -30px rgba(17, 17, 19, 0.14),
-    0 1px 0 rgba(255, 255, 255, 0.9) inset;
-  padding: 20px;
-  min-height: 430px;
+.track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.isPinned .viewport {
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition:
-    transform 0.55s var(--ease),
-    box-shadow 0.55s var(--ease),
-    border-color 0.4s ease;
+  align-items: center;
+  margin-top: 12px;
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+}
+
+.isPinned .track {
+  display: flex;
+  gap: clamp(28px, 4vw, 64px);
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 30px calc(50vw - var(--cw) / 2);
+  transform-style: preserve-3d;
   will-change: transform;
 }
 
-/* 3D curved ribbon perspective on desktop */
-@media (min-width: 1021px) {
-  .card0 {
-    transform: rotateY(10deg) translateZ(-12px);
-  }
-  .card1 {
-    transform: rotateY(3.5deg) translateZ(14px);
-  }
-  .card2 {
-    transform: rotateY(-3.5deg) translateZ(14px);
-  }
-  .card3 {
-    transform: rotateY(-10deg) translateZ(-12px);
-  }
-}
-
-.card:hover {
-  transform: rotateY(0deg) translateY(-10px) translateZ(24px) scale(1.02);
+/* ---------- card ---------- */
+.card {
+  --d: 0;
+  position: relative;
+  min-height: 420px;
+  border-radius: 28px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  background: #F4F5F7;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 40px 90px -28px rgba(123, 108, 246, 0.22),
-    0 20px 40px -20px rgba(17, 17, 19, 0.12);
-  border-color: rgba(123, 108, 246, 0.25);
-  z-index: 2;
+    0 40px 80px -40px rgba(30, 30, 60, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  color: #fff;
 }
 
-/* Soft pastel iridescent radial aura inside each card */
+.light {
+  background: #F6F7F9;
+  color: var(--ink);
+}
+
+.isPinned .card {
+  flex: 0 0 var(--cw);
+  height: var(--ch);
+  min-height: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Moving gradient field — drifts against scroll direction (parallax) */
 .aura {
   position: absolute;
+  inset: -30%;
+  z-index: -1;
+  transform: translateX(calc(var(--d) * -60px)) scale(1);
+  transition: opacity 0.6s ease;
+  filter: saturate(1.1);
+}
+
+.tone0 .aura {
+  background:
+    radial-gradient(circle at 50% 50%, #1FA6B8 0%, #6CC7A8 22%, #A8D67E 40%, #F7D9B0 62%, #FFE7DC 78%);
+}
+
+.tone2 .aura {
+  background:
+    radial-gradient(circle at 50% 52%, #6E5CF0 0%, #9B8BFF 22%, #8FD9C3 46%, #DCEBFF 66%, #F2F0FF 80%);
+}
+
+.light .aura {
   inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.9;
-  transition: opacity 0.45s ease, transform 0.65s var(--ease);
+  background: linear-gradient(180deg, #F9FAFB 0%, #F1F2F5 100%);
 }
 
-.card:hover .aura {
-  opacity: 1;
-  transform: scale(1.06);
-}
-
-.aura0 {
-  background:
-    radial-gradient(circle at 52% 42%, rgba(114, 214, 178, 0.62) 0%, rgba(110, 190, 235, 0.45) 34%, rgba(255, 216, 185, 0.42) 64%, transparent 82%);
-}
-
-.aura1 {
-  background:
-    radial-gradient(circle at 50% 42%, rgba(123, 108, 246, 0.55) 0%, rgba(255, 165, 218, 0.48) 38%, rgba(186, 224, 255, 0.4) 68%, transparent 85%);
-}
-
-.aura2 {
-  background:
-    radial-gradient(circle at 50% 42%, rgba(155, 138, 255, 0.52) 0%, rgba(159, 227, 195, 0.48) 40%, rgba(226, 238, 251, 0.45) 70%, transparent 85%);
-}
-
-.aura3 {
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255, 192, 150, 0.58) 0%, rgba(164, 150, 255, 0.45) 40%, rgba(255, 244, 201, 0.45) 70%, transparent 85%);
-}
-
+/* ---------- card top ---------- */
 .cardTop {
-  position: relative;
-  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.filename {
-  font-size: 13px;
+.cardTop h3 {
+  margin: 0;
+  font-size: 15px;
   font-weight: 500;
-  color: var(--ink);
   letter-spacing: -0.01em;
+  color: inherit;
+  line-height: 1.3;
 }
 
-.phasePill {
+.pill {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(17, 17, 19, 0.06);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink2);
-  box-shadow: 0 4px 12px -4px rgba(17, 17, 19, 0.08);
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 6px 16px -8px rgba(17, 17, 19, 0.2);
 }
 
+/* ---------- visual ---------- */
 .visual {
   position: relative;
-  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 22px 8px;
-  text-align: center;
+  min-height: 0;
+  gap: 10px;
 }
 
 .metricBox {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  text-align: center;
+  z-index: 2;
+  transform: translateX(calc(var(--d) * 18px));
 }
 
 .metric {
-  font-size: 46px;
-  font-weight: 600;
-  letter-spacing: -0.05em;
+  font-size: clamp(40px, 3.6vw, 54px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
   line-height: 1;
-  color: var(--ink);
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
 }
 
 .metricLabel {
   margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink2);
-  opacity: 0.8;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.visualSvg {
-  width: 100%;
-  max-width: 190px;
-  height: 70px;
-  margin-top: 10px;
+/* metric sits inside the orb on light cards */
+.light .metricBox {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+}
+
+.light .metricLabel {
+  font-size: 11px;
+  max-width: 120px;
+}
+
+/* line chart (card 1) */
+.chart {
+  width: calc(100% + 44px);
+  margin: 0 -22px;
+  height: auto;
   overflow: visible;
 }
 
-.orbitRing {
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  pointer-events: none;
-  opacity: 0.85;
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--ease) 0.15s;
 }
 
-.glassFooter {
+.area {
+  opacity: 0;
+  transition: opacity 0.9s ease 0.6s;
+}
+
+.card[data-seen="true"] .draw {
+  stroke-dashoffset: 0;
+}
+
+.card[data-seen="true"] .area {
+  opacity: 1;
+}
+
+.pulseDot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+}
+
+/* orb (cards 2 & 4) */
+.orbWrap {
   position: relative;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 18px;
-  padding: 16px;
-  box-shadow: 0 10px 25px -15px rgba(17, 17, 19, 0.12);
+  width: min(200px, 72%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
 }
 
-.stepTitleRow {
+.orb {
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #3B6CF6 0%, #6C8BFA 28%, #F2A6D2 62%, rgba(255, 190, 220, 0) 72%);
+  filter: blur(2px);
+  transform: translateX(calc(var(--d) * -14px)) scale(0.92);
+  transition: transform 0.9s var(--ease);
+}
+
+.orbWarm {
+  background: radial-gradient(circle at 50% 50%, #FF8A5B 0%, #FFB36B 26%, #C7A6FF 60%, rgba(200, 170, 255, 0) 72%);
+}
+
+.card[data-active="true"] .orb {
+  transform: translateX(calc(var(--d) * -14px)) scale(1.05);
+}
+
+.ring {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  overflow: visible;
+  animation: spin 14s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* bars (card 3) */
+.bars {
+  width: 82%;
+  height: 120px;
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   gap: 8px;
-  margin-bottom: 6px;
 }
 
-.stepNum {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--accent-text);
-  font-weight: 500;
+.bars span {
+  flex: 1;
+  height: var(--h);
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35));
+  transform: scaleY(0.12);
+  transform-origin: bottom;
+  transition: transform 0.9s var(--ease);
+  transition-delay: calc(var(--i) * 70ms);
 }
 
-.glassFooter h3 {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  margin: 0;
+.bars span:last-child {
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
 }
 
-.glassFooter p {
+.card[data-seen="true"] .bars span {
+  transform: scaleY(1);
+}
+
+/* ---------- caption + dots ---------- */
+.caption {
+  margin: 12px 0 0;
   font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-  margin: 0;
+  line-height: 1.55;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.95);
+  padding: 0 6px;
+}
+
+.light .caption {
+  color: var(--ink2);
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin: 12px -22px 0;
+  box-shadow: 0 10px 30px -18px rgba(17, 17, 19, 0.2);
 }
 
 .dots {
-  position: relative;
-  z-index: 1;
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 5px;
+  gap: 6px;
   margin-top: 14px;
 }
 
-.dot {
-  width: 10px;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(17, 17, 19, 0.14);
+.dots span {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.55);
 }
 
-.dotActive {
+.light .dots span {
+  background: rgba(17, 17, 19, 0.12);
+}
+
+.dots .dotOn {
   width: 22px;
+  background: #fff;
+}
+
+.light .dots .dotOn {
   background: var(--ink);
 }
 
-.shape {
-  position: absolute;
-  pointer-events: none;
-  color: #DADAE0;
-  z-index: 0;
-}
-
-.shape svg {
+/* ---------- foot ---------- */
+.foot {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 20px;
 }
 
-.sCircle {
+.counter {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  min-width: 64px;
 }
 
-.sTri {
+.counterTotal {
+  color: var(--muted);
 }
 
-.sSq {
+.progress {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  max-width: 320px;
 }
 
+.progress span {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background 0.4s ease;
+}
+
+.progress span[data-active="true"] {
+  background: var(--ink);
+}
+
+
+/* counter + progress only make sense for the horizontal desktop row */
+.stage:not(.isPinned) .foot {
+  display: none;
+}
+
+/* ---------- responsive ---------- */
 @media (max-width: 1020px) {
-  .pTrack {
-    grid-template-columns: 1fr 1fr;
-    perspective: none;
+  .stage {
+    padding: 40px 0 50px;
+    background: none;
   }
-  .card {
-    min-height: 390px;
+  .process {
+    margin-top: 100px;
   }
 }
 
 @media (max-width: 600px) {
-  .pTrack {
-    grid-template-columns: 1fr;
+  .track {
+    padding: 0 20px;
+    gap: 16px;
   }
   .card {
-    min-height: 360px;
+    min-height: 400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseDot,
+  .ring {
+    animation: none;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+  }
+  .area {
+    opacity: 1;
+  }
+  .bars span {
+    transform: none;
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { siteContent } from "@/data/content";
 import RollText from "@/components/ui/RollText";
@@ -11,6 +11,7 @@ import styles from "./Nav.module.css";
 export default function Nav() {
   const navRef = useRef<HTMLElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   useGSAP(
     () => {
@@ -107,6 +108,8 @@ export default function Nav() {
             id="menuOpen"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobileMenu"
           >
             <svg
               width="18"
@@ -126,7 +129,7 @@ export default function Nav() {
 
       <MobileMenu
         isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
+        onClose={closeMenu}
       />
     </>
   );
